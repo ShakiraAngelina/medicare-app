@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare ✨ — Health Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">✦</div>
+    <span class="logo-text">medi<span>care</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-page="dashboard"><span class="nav-icon">🏡</span><span>Home</span></div>
+    <div class="nav-item" data-page="obat"><span class="nav-icon">💊</span><span>Obatku</span><span class="nav-badge">2</span></div>
+    <div class="nav-item" data-page="jadwal"><span class="nav-icon">📅</span><span>Jadwal Kontrol</span></div>
+    <div class="nav-item" data-page="analisa"><span class="nav-icon">📊</span><span>Progress-ku</span></div>
+    <div class="nav-item" data-page="notifikasi"><span class="nav-icon">🔔</span><span>Notifikasi</span><span class="nav-badge" id="notif-badge-sidebar">3</span></div>
+    <div class="nav-item" data-page="ai"><span class="nav-icon">🤖</span><span>Tanya MediAI</span></div>
+    <div class="nav-section-label">Tubuh & Perasaan</div>
+    <div class="nav-item" data-page="siklus"><span class="nav-icon">🌸</span><span>Siklus</span></div>
+    <div class="nav-item" data-page="diet"><span class="nav-icon">🔥</span><span>Diet & Gerak</span></div>
+    <div class="nav-item" data-page="sleep"><span class="nav-icon">😴</span><span>Tidurku</span></div>
+    <div class="nav-item" data-page="jurnal"><span class="nav-icon">📓</span><span>Mood Journal</span></div>
+    <div class="nav-section-label">Data & Info</div>
+    <div class="nav-item" data-page="gizi"><span class="nav-icon">🥗</span><span>Nutrisi & Hidrasi</span></div>
+    <div class="nav-item" data-page="lab"><span class="nav-icon">🔬</span><span>Hasil Lab</span></div>
+    <div class="nav-item" data-page="goals"><span class="nav-icon">🏆</span><span>Goals-ku</span></div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span><span>Pengaturan</span></div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-pill" onclick="navigate('settings')">
+      <div class="avatar-glow">SR</div>
+      <div>
+        <div class="user-name">Siti Rahayu</div>
+        <div class="user-role">🌸 Silver Health Hero</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- ════════ MAIN ════════ -->
+<div class="main-area">
+
+<div class="mobile-topbar">
+  <button class="hamburger" onclick="toggleSidebar()">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="mobile-logo">
+    <span class="logo-mark-sm">✦</span>
+    <span class="mobile-logo-text">medi<span>care</span></span>
+  </div>
+  <div style="display:flex;gap:4px;align-items:center">
+    <button class="icon-btn" onclick="navigate('notifikasi')">🔔<span class="notif-dot"></span></button>
+    <div class="avatar-glow sm" onclick="navigate('settings')">SR</div>
+  </div>
+</div>
+
+<div class="topbar">
+  <span class="topbar-title" id="topbar-title">Home ✨</span>
+  <div class="topbar-actions">
+    <button class="icon-btn" onclick="navigate('notifikasi')">🔔<span class="notif-dot"></span></button>
+    <div class="avatar-glow" style="cursor:pointer" onclick="navigate('settings')">SR</div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: DASHBOARD ══════ -->
+<div class="page active" id="page-dashboard">
+  <div class="alert-pill mb-16" onclick="navigate('obat')">
+    <span>⚠️</span> Stok <b>Metformin</b> habis dalam 3 hari · <span class="alert-cta">Lihat →</span>
+  </div>
+
+  <div class="hero-card mb-20">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <div class="hero-blob b3"></div>
+    <div class="hero-content">
+      <div>
+        <p class="hero-date" id="hero-date">Rabu, 25 Juni 2026</p>
+        <h2 class="hero-name">Selamat pagi, Siti! 👋</h2>
+        <div class="streak-chip">🔥 14 hari streak • terus jaga ya!</div>
+      </div>
+      <div class="hero-score">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="7"/>
+          <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="7" stroke-dasharray="213.6" stroke-dashoffset="42.7" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+          <text x="40" y="44" text-anchor="middle" fill="white" font-family="Plus Jakarta Sans" font-size="18" font-weight="800">82</text>
+        </svg>
+        <p class="hero-score-lbl">Skor Sehat</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-grid mb-20">
+    <div class="stat-pill" onclick="navigate('obat')">
+      <span class="stat-pill-icon">💊</span>
+      <div><div class="sp-val">3/5</div><div class="sp-lbl">Obat hari ini</div></div>
+      <span class="sp-badge ok">On track</span>
+    </div>
+    <div class="stat-pill" onclick="navigate('diet')">
+      <span class="stat-pill-icon">🔥</span>
+      <div><div class="sp-val">−480</div><div class="sp-lbl">Defisit Kalori</div></div>
+      <span class="sp-badge ok">👍</span>
+    </div>
+    <div class="stat-pill" onclick="navigate('sleep')">
+      <span class="stat-pill-icon">😴</span>
+      <div><div class="sp-val">7.2j</div><div class="sp-lbl">Tidur semalam</div></div>
+      <span class="sp-badge ok">Cukup</span>
+    </div>
+    <div class="stat-pill" onclick="navigate('siklus')">
+      <span class="stat-pill-icon">🌸</span>
+      <div><div class="sp-val">H+3</div><div class="sp-lbl">Siklus</div></div>
+      <span class="sp-badge pink">Menstruasi</span>
+    </div>
+    <div class="stat-pill" onclick="navigate('jurnal')">
+      <span class="stat-pill-icon">😊</span>
+      <div><div class="sp-val">7/10</div><div class="sp-lbl">Mood</div></div>
+      <span class="sp-badge ok">Lumayan</span>
+    </div>
+    <div class="stat-pill" onclick="navigate('jadwal')">
+      <span class="stat-pill-icon">📅</span>
+      <div><div class="sp-val">5 hr</div><div class="sp-lbl">Kontrol lagi</div></div>
+      <span class="sp-badge blue">30 Jun</span>
+    </div>
+  </div>
+
+  <div class="quick-row mb-20">
+    <button class="qa" onclick="navigate('obat')"><div class="qa-icon-wrap" style="background:var(--pastel-blue)">💊</div><span>Obat</span></button>
+    <button class="qa" onclick="navigate('diet')"><div class="qa-icon-wrap" style="background:var(--pastel-green)">🔥</div><span>Diet</span></button>
+    <button class="qa" onclick="navigate('sleep')"><div class="qa-icon-wrap" style="background:var(--pastel-purple)">😴</div><span>Tidur</span></button>
+    <button class="qa" onclick="navigate('jurnal')"><div class="qa-icon-wrap" style="background:var(--pastel-pink)">📓</div><span>Jurnal</span></button>
+    <button class="qa" onclick="navigate('ai')"><div class="qa-icon-wrap" style="background:var(--pastel-amber)">🤖</div><span>MediAI</span></button>
+  </div>
+
+  <div class="grid-2 mb-16">
+    <div class="glass-card">
+      <div class="gc-title">💊 Obat Hari Ini <span class="gc-link" onclick="navigate('obat')">lihat semua</span></div>
+      <div class="med-mini-list">
+        <div class="med-mini done" id="dm1"><div class="mm-icon" style="background:var(--pastel-blue)">💊</div><div class="mm-info"><b>Metformin 500mg</b><span>07:00</span></div><button class="mm-check checked" onclick="toggleDashMed('dm1',this)">✓</button></div>
+        <div class="med-mini done" id="dm2"><div class="mm-icon" style="background:var(--pastel-pink)">🌸</div><div class="mm-info"><b>Asam Folat</b><span>07:00</span></div><button class="mm-check checked" onclick="toggleDashMed('dm2',this)">✓</button></div>
+        <div class="med-mini" id="dm3"><div class="mm-icon" style="background:var(--pastel-purple)">💊</div><div class="mm-info"><b>Amlodipine 5mg</b><span>20:00</span></div><button class="mm-check" onclick="toggleDashMed('dm3',this)">○</button></div>
+      </div>
+    </div>
+    <div class="glass-card">
+      <div class="gc-title">🔥 Kalori Hari Ini</div>
+      <div class="kcal-display">1.020 <span>/ 1.500 kkal</span></div>
+      <div class="prog-track mb-8"><div class="prog-fill" style="width:68%"></div></div>
+      <p style="font-size:12px;color:var(--muted)">Sisa <b style="color:var(--green)">480 kkal</b></p>
+      <div class="tip-inline mt-8">🩸 Lagi menstruasi? Tambahin bayam ya buat zat besi!</div>
+      <button class="btn-soft green mt-8 w-full" onclick="navigate('diet')">Lihat Program →</button>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="glass-card" style="background:linear-gradient(135deg,var(--pastel-pink),#fff)">
+      <div class="gc-title" style="color:var(--rose)">🌸 Status Siklus</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <div class="siklus-mini-stat"><b>Hari ke-3</b><span>Menstruasi</span></div>
+        <div class="siklus-mini-stat"><b>12 hari</b><span>ke Ovulasi</span></div>
+      </div>
+      <button class="btn-soft pink w-full" onclick="navigate('siklus')">Lihat Kalender →</button>
+    </div>
+    <div class="glass-card" style="background:linear-gradient(135deg,var(--pastel-amber),#fff)">
+      <div class="gc-title" style="color:var(--amber)">🏆 Goals Hari Ini</div>
+      <div class="goals-mini-list">
+        <div><span class="gml-check done">✓</span> Minum obat pagi</div>
+        <div><span class="gml-check done">✓</span> Target kalori</div>
+        <div><span class="gml-check">○</span> <span style="color:var(--muted)">Tidur &lt; 23:00</span></div>
+      </div>
+      <button class="btn-soft amber w-full mt-8" onclick="navigate('goals')">Lihat Semua →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: OBAT ══════ -->
+<div class="page" id="page-obat">
+  <div class="page-header">
+    <h1>💊 Obatku</h1>
+    <p>Jadwal & catatan minum obat harianmu</p>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:13px;font-weight:600">3 dari 5 sudah diminum</span>
+      <span class="badge-pill green" id="obat-pct-badge">60%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="obat-bar" style="width:60%"></div></div>
+  </div>
+
+  <div class="alert-pill mb-16">⚠️ Stok <b>Metformin</b> habis dalam 3 hari · <span class="alert-cta">Beli sekarang →</span></div>
+
+  <div class="tab-strip mb-16">
+    <button class="tab-btn active" onclick="switchObatView(this,'semua')">Semua</button>
+    <button class="tab-btn" onclick="switchObatView(this,'pagi')">🌅 Pagi</button>
+    <button class="tab-btn" onclick="switchObatView(this,'siang')">☀️ Siang</button>
+    <button class="tab-btn" onclick="switchObatView(this,'malam')">🌙 Malam</button>
+  </div>
+
+  <div id="obat-list">
+    <div class="time-group" data-waktu="pagi">
+      <div class="time-label-row"><span class="time-dot" style="background:var(--amber)"></span><b>🌅 Pagi — 07:00</b></div>
+      <div class="med-card-new done-card" id="oc1" onclick="openMedDetail('oc1')">
+        <div class="mcn-left">
+          <div class="mcn-icon" style="background:var(--pastel-blue)">💊</div>
+          <div class="mcn-info">
+            <div class="mcn-name">Metformin 500mg</div>
+            <div class="mcn-cat">🩺 Diabetes · Sesudah sarapan</div>
+            <div class="mcn-stock"><span class="stock-warn">⚠️ Stok: 9 tablet (3 hr lagi)</span></div>
+          </div>
+        </div>
+        <button class="done-check checked" onclick="event.stopPropagation();toggleObat('oc1',this)">✓</button>
+      </div>
+      <div class="med-card-new done-card" id="oc2" onclick="openMedDetail('oc2')">
+        <div class="mcn-left">
+          <div class="mcn-icon" style="background:var(--pastel-pink)">🌸</div>
+          <div class="mcn-info">
+            <div class="mcn-name">Asam Folat 400mcg</div>
+            <div class="mcn-cat">🌸 Suplemen Kewanitaan · Pagi</div>
+            <div class="mcn-stock" style="color:var(--green)">✓ Stok aman: 30 tablet</div>
+          </div>
+        </div>
+        <button class="done-check checked" onclick="event.stopPropagation();toggleObat('oc2',this)">✓</button>
+      </div>
+    </div>
+
+    <div class="time-group" data-waktu="siang">
+      <div class="time-label-row"><span class="time-dot" style="background:var(--blue)"></span><b>☀️ Siang — 12:00</b></div>
+      <div class="med-card-new" id="oc3" onclick="openMedDetail('oc3')">
+        <div class="mcn-left">
+          <div class="mcn-icon" style="background:var(--pastel-amber)">💊</div>
+          <div class="mcn-info">
+            <div class="mcn-name">Metformin 500mg</div>
+            <div class="mcn-cat">🩺 Diabetes · Sesudah makan siang</div>
+          </div>
+        </div>
+        <button class="done-check" onclick="event.stopPropagation();toggleObat('oc3',this)">○</button>
+      </div>
+    </div>
+
+    <div class="time-group" data-waktu="malam">
+      <div class="time-label-row"><span class="time-dot" style="background:var(--purple)"></span><b>🌙 Malam — 20:00</b></div>
+      <div class="med-card-new" id="oc4" onclick="openMedDetail('oc4')">
+        <div class="mcn-left">
+          <div class="mcn-icon" style="background:var(--pastel-purple)">💊</div>
+          <div class="mcn-info">
+            <div class="mcn-name">Amlodipine 5mg</div>
+            <div class="mcn-cat">❤️ Tekanan Darah · Sebelum tidur</div>
+          </div>
+        </div>
+        <button class="done-check" onclick="event.stopPropagation();toggleObat('oc4',this)">○</button>
+      </div>
+      <div class="med-card-new" id="oc5" onclick="openMedDetail('oc5')">
+        <div class="mcn-left">
+          <div class="mcn-icon" style="background:var(--pastel-green)">☀️</div>
+          <div class="mcn-info">
+            <div class="mcn-name">Vitamin D3 1000 IU</div>
+            <div class="mcn-cat">💪 Suplemen · Malam bersama makan</div>
+          </div>
+        </div>
+        <button class="done-check" onclick="event.stopPropagation();toggleObat('oc5',this)">○</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider my-16"></div>
+  <div class="gc-title mb-12">📄 Resep Tersimpan</div>
+  <div id="resep-list">
+    <div class="resep-card" onclick="openResepDetail(0)">
+      <div class="resep-icon">📋</div>
+      <div style="flex:1">
+        <div style="font-weight:700">Resep Dr. Siti Rahayu</div>
+        <div style="font-size:12px;color:var(--muted)">28 Maret 2026 · 3 obat</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn-ghost sm" onclick="event.stopPropagation();editResep(0)">✏️ Edit</button>
+        <span style="color:var(--muted)">›</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-primary mt-16 w-full" onclick="openAddMedModal()">＋ Tambah Obat Baru</button>
+  <button class="btn-soft blue mt-8 w-full" onclick="openUploadResep()">📎 Upload Foto Resep</button>
+</div>
+
+<!-- ══════ PAGE: JADWAL ══════ -->
+<div class="page" id="page-jadwal">
+  <div class="page-header"><h1>📅 Jadwal Kontrol</h1><p>Pantau & atur pertemuanmu dengan dokter</p></div>
+
+  <div class="glass-card mb-16">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Kunjungan ke-4 dari 8 yang direncanakan</div>
+    <div class="journey-steps">
+      <div class="j-step done">1</div><div class="j-line done"></div>
+      <div class="j-step done">2</div><div class="j-line done"></div>
+      <div class="j-step done">3</div><div class="j-line done"></div>
+      <div class="j-step current">4</div><div class="j-line"></div>
+      <div class="j-step">5</div><div class="j-line"></div>
+      <div class="j-step">6</div><div class="j-line"></div>
+      <div class="j-step">7</div><div class="j-line"></div>
+      <div class="j-step">8</div>
+    </div>
+  </div>
+
+  <div class="appt-hero mb-16">
+    <div class="appt-badge">📌 Jadwal Berikutnya</div>
+    <div class="appt-date-big">Selasa, 30 Juni 2026</div>
+    <div class="appt-doc">Dr. Siti Rahayu, Sp.PD</div>
+    <div class="appt-place">RS Dr. Cipto Mangunkusumo · Poli Dalam · 09:30 WIB</div>
+    <div class="appt-actions">
+      <button class="appt-btn" onclick="showToast('Ditambahkan ke kalender! 📆')">📆 Kalender</button>
+      <button class="appt-btn" onclick="showToast('Membuka peta... 📍')">📍 Peta</button>
+      <button class="appt-btn" onclick="showToast('Pengingat diaktifkan! 🔔')">🔔 Ingatkan</button>
+    </div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">📆 Kalender Jadwalku <span class="gc-link" onclick="openAddJadwal()">＋ Tambah</span></div>
+    <div class="cal-nav">
+      <button onclick="prevMonth()" class="cal-nav-btn">‹</button>
+      <span id="cal-month-label" class="cal-month-label">Juni 2026</span>
+      <button onclick="nextMonth()" class="cal-nav-btn">›</button>
+    </div>
+    <div class="jadwal-calendar" id="jadwal-cal"></div>
+    <div class="cal-legend mt-8">
+      <div class="cll"><div class="cll-dot" style="background:#a78bfa"></div>Kontrol Dokter</div>
+      <div class="cll"><div class="cll-dot" style="background:var(--blue)"></div>Lab/Tes</div>
+      <div class="cll"><div class="cll-dot" style="background:var(--green)"></div>Konsultasi</div>
+    </div>
+    <div id="jadwal-events-list" class="events-list mt-12"></div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">📋 Persiapan Sebelum Kontrol</div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box">✓</div>Bawa KTP dan kartu BPJS</div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box">✓</div>Bawa buku rekam medis</div>
+    <div class="cl-item done-cl" onclick="toggleCl(this)"><div class="cl-box checked">✓</div>Catat pertanyaan untuk dokter</div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box">✓</div>Puasa 8 jam sebelum (jika tes darah)</div>
+    <div class="cl-item" onclick="toggleCl(this)"><div class="cl-box">✓</div>Catat tanggal terakhir menstruasi</div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">📍 Fasilitas Kesehatan Terdekat</div>
+    <div class="nearby-tabs">
+      <button class="nearby-tab" onclick="findNearby('rs')">🏥 Rumah Sakit</button>
+      <button class="nearby-tab" onclick="findNearby('apotek')">💊 Apotek</button>
+      <button class="nearby-tab" onclick="findNearby('puskesmas')">🏢 Puskesmas</button>
+    </div>
+    <div id="nearby-results"></div>
+  </div>
+
+  <div class="glass-card">
+    <div class="gc-title">Riwayat Kunjungan</div>
+    <div class="history-item"><div class="history-date"><div class="hd-day">28</div><div class="hd-mon">Mar</div></div><div class="hi-info"><div class="hi-doc">Dr. Siti Rahayu, Sp.PD</div><div class="hi-note">GDS: 142 mg/dL · Dosis Metformin ditingkatkan</div></div></div>
+    <div class="history-item"><div class="history-date"><div class="hd-day">14</div><div class="hd-mon">Feb</div></div><div class="hi-info"><div class="hi-doc">Dr. Siti Rahayu, Sp.PD</div><div class="hi-note">HbA1c: 7.2% · Kondisi stabil</div></div></div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: ANALISA ══════ -->
+<div class="page" id="page-analisa">
+  <div class="page-header"><h1>📊 Progress-ku</h1><p>Lihat perjalanan kesehatanmu dari waktu ke waktu</p></div>
+
+  <div class="tab-strip mb-16">
+    <button class="tab-btn active" onclick="setRange(this,'minggu')">7 Hari</button>
+    <button class="tab-btn" onclick="setRange(this,'bulan')">Bulan Ini</button>
+    <button class="tab-btn" onclick="setRange(this,'3bulan')">3 Bulan</button>
+  </div>
+
+  <div class="score-hero-card mb-16">
+    <div class="shc-ring">
+      <svg width="110" height="110" viewBox="0 0 110 110">
+        <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="9"/>
+        <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="9" stroke-dasharray="289" stroke-dashoffset="57.8" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+        <text x="55" y="60" text-anchor="middle" fill="white" font-family="Plus Jakarta Sans" font-size="26" font-weight="800">82</text>
+      </svg>
+    </div>
+    <div class="shc-info">
+      <div class="shc-label">Skor Kesehatan Bulan Ini</div>
+      <div class="shc-val">82 <span>/100</span></div>
+      <div class="shc-sub">Mantap! Terus jaga ya 🌟</div>
+      <div class="shc-trend">↑ +5 dari bulan lalu</div>
+      <div class="mini-stats-row">
+        <div class="msr-item"><b>90%</b><span>Kepatuhan Obat</span></div>
+        <div class="msr-item"><b>−480</b><span>Def. Kalori</span></div>
+        <div class="msr-item"><b>7.2j</b><span>Avg Tidur</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">Kepatuhan Obat (7 Hari)</div>
+    <div class="bar-chart-wrap">
+      <div class="bar-col-wrap"><div class="bar-col"><div class="bar-fill" style="height:100%;background:var(--green)"></div></div><span>Sen</span></div>
+      <div class="bar-col-wrap"><div class="bar-col"><div class="bar-fill" style="height:80%;background:var(--blue)"></div></div><span>Sel</span></div>
+      <div class="bar-col-wrap"><div class="bar-col"><div class="bar-fill" style="height:100%;background:var(--green)"></div></div><span>Rab</span></div>
+      <div class="bar-col-wrap"><div class="bar-col"><div class="bar-fill" style="height:60%;background:var(--amber)"></div></div><span>Kam</span></div>
+      <div class="bar-col-wrap"><div class="bar-col"><div class="bar-fill" style="height:100%;background:var(--green)"></div></div><span>Jum</span></div>
+      <div class="bar-col-wrap"><div class="bar-col"><div class="bar-fill" style="height:100%;background:var(--green)"></div></div><span>Sab</span></div>
+      <div class="bar-col-wrap"><div class="bar-col"><div class="bar-fill" style="height:60%;background:var(--blue)"></div></div><span>Min</span></div>
+    </div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">Catatan Vital</div>
+    <div class="tab-strip mb-12">
+      <button class="tab-btn active" onclick="switchVital(this,'tekanan')">Tensi</button>
+      <button class="tab-btn" onclick="switchVital(this,'gula')">Gula Darah</button>
+    </div>
+    <div id="vital-tekanan">
+      <div class="vital-big">128/82 <span>mmHg</span> <span class="badge-pill green">Normal</span></div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:8px">Diukur hari ini 07:15 WIB</p>
+      <div class="line-chart-box">
+        <svg viewBox="0 0 300 80" preserveAspectRatio="none" style="width:100%;height:80px">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity=".2"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0,50 L43,45 L86,30 L129,40 L172,25 L215,35 L258,20 L300,30" fill="url(#g1)"/>
+          <path d="M0,50 L43,45 L86,30 L129,40 L172,25 L215,35 L258,20 L300,30" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="300" cy="30" r="5" fill="#3b82f6"/>
+        </svg>
+      </div>
+    </div>
+    <div id="vital-gula" style="display:none">
+      <div class="vital-big" style="color:var(--amber)">142 <span>mg/dL</span> <span class="badge-pill amber">Perhatian</span></div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:8px">GDP pagi 07:30 WIB</p>
+      <div class="line-chart-box">
+        <svg viewBox="0 0 300 80" preserveAspectRatio="none" style="width:100%;height:80px">
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity=".2"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0,60 L43,50 L86,45 L129,55 L172,35 L215,42 L258,30 L300,38" fill="url(#g2)"/>
+          <path d="M0,60 L43,50 L86,45 L129,55 L172,35 L215,42 L258,30 L300,38" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="300" cy="38" r="5" fill="#f59e0b"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-chip mb-16">🧠 <b>Insight:</b> Gula darahmu cenderung lebih tinggi di Kamis–Jumat. Bisa jadi karena pola makan siang — coba lebih konsisten ya!</div>
+  <button class="btn-soft blue w-full" onclick="showToast('Laporan PDF sedang disiapkan... 📄')">📄 Unduh Laporan PDF</button>
+</div>
+
+<!-- ══════ PAGE: NOTIFIKASI ══════ -->
+<div class="page" id="page-notifikasi">
+  <div class="page-header"><h1>🔔 Notifikasi</h1><p>Pengingat & info penting kesehatanmu</p></div>
+
+  <div class="tab-strip mb-16">
+    <button class="tab-btn active" onclick="filterNotif(this,'semua')">Semua</button>
+    <button class="tab-btn" onclick="filterNotif(this,'obat')">Obat</button>
+    <button class="tab-btn" onclick="filterNotif(this,'jadwal')">Jadwal</button>
+    <button class="tab-btn" onclick="filterNotif(this,'info')">Info</button>
+  </div>
+
+  <div id="notif-list">
+    <div class="notif-card unread" data-cat="obat">
+      <div class="notif-icon" style="background:var(--pastel-blue)">💊</div>
+      <div class="notif-body">
+        <div class="notif-title">Waktunya Minum Obat!</div>
+        <div class="notif-desc">Metformin 500mg perlu diminum sesudah makan siang ya — sudah jam 12:00 nih!</div>
+        <div class="notif-time">Hari ini · 12:00</div>
+      </div>
+      <button class="notif-action" onclick="showToast('Dicatat!')">✓</button>
+    </div>
+    <div class="notif-card unread" data-cat="obat">
+      <div class="notif-icon" style="background:var(--pastel-amber)">⚠️</div>
+      <div class="notif-body">
+        <div class="notif-title">Stok Obat Hampir Habis</div>
+        <div class="notif-desc">Metformin 500mg hanya tersisa untuk 3 hari lagi. Segera beli di apotek ya!</div>
+        <div class="notif-time">Hari ini · 08:00</div>
+      </div>
+      <button class="notif-action" onclick="showToast('Diarahkan ke apotek terdekat!')">🗺️</button>
+    </div>
+    <div class="notif-card unread" data-cat="jadwal">
+      <div class="notif-icon" style="background:var(--pastel-purple)">📅</div>
+      <div class="notif-body">
+        <div class="notif-title">Kontrol 5 Hari Lagi!</div>
+        <div class="notif-desc">Kunjungan ke Dr. Siti Rahayu, Sp.PD pada Selasa 30 Juni jam 09:30. Jangan lupa siapkan buku rekam medis!</div>
+        <div class="notif-time">Kemarin · 09:00</div>
+      </div>
+      <button class="notif-action" onclick="showToast('Ditambah ke kalender!')">📆</button>
+    </div>
+    <div class="notif-card" data-cat="info">
+      <div class="notif-icon" style="background:var(--pastel-pink)">🌸</div>
+      <div class="notif-body">
+        <div class="notif-title">Tips Menstruasi Hari Ini</div>
+        <div class="notif-desc">Lagi di fase menstruasi hari ke-3. Perbanyak bayam & kacang merah untuk zat besi, dan tetap terhidrasi ya!</div>
+        <div class="notif-time">Kemarin · 07:00</div>
+      </div>
+    </div>
+    <div class="notif-card" data-cat="info">
+      <div class="notif-icon" style="background:var(--pastel-green)">🏆</div>
+      <div class="notif-body">
+        <div class="notif-title">Streak 14 Hari! 🔥</div>
+        <div class="notif-desc">Kamu berhasil jaga kepatuhan obat 14 hari berturut-turut. Keren banget! +50 poin bonus sudah ditambahkan.</div>
+        <div class="notif-time">2 hari lalu</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-ghost w-full mt-16" onclick="showToast('Semua notifikasi sudah dibaca')">Tandai Semua Sudah Dibaca</button>
+</div>
+
+<!-- ══════ PAGE: SIKLUS ══════ -->
+<div class="page" id="page-siklus">
+  <div class="page-header"><h1>🌸 Siklus-ku</h1><p>Kenali ritme tubuhmu setiap bulan</p></div>
+  <div class="cycle-hero-card mb-20">
+    <div class="chc-phase">⟳ Fase Aktif Sekarang</div>
+    <div class="chc-title">Fase Menstruasi · Hari ke-3</div>
+    <div class="chc-sub">Mulai 23 Juni · Perkiraan selesai 27 Juni</div>
+    <div class="cycle-stats-row">
+      <div class="csr-item"><b>28 hr</b><span>Avg Siklus</span></div>
+      <div class="csr-item"><b>5 hr</b><span>Avg Durasi</span></div>
+      <div class="csr-item"><b>7 Jul</b><span>Prediksi Ovulasi</span></div>
+    </div>
+  </div>
+
+  <div class="glass-card mb-20">
+    <div class="gc-title">Kalender Juni 2026 <span class="gc-link" onclick="openAddCycle()">＋ Tambah</span></div>
+    <div class="cycle-calendar" id="cycle-cal"></div>
+    <div class="cal-legend mt-8">
+      <div class="cll"><div class="cll-dot" style="background:var(--pastel-pink);border:1px solid var(--rose)"></div>Menstruasi</div>
+      <div class="cll"><div class="cll-dot" style="background:#fef3c7;border:1px solid var(--amber)"></div>Masa Subur</div>
+      <div class="cll"><div class="cll-dot" style="background:var(--pastel-amber);border:2px solid var(--orange)"></div>Ovulasi</div>
+    </div>
+  </div>
+
+  <div class="gc-title mb-12">4 Fase Siklus</div>
+  <div class="phase-card p-menstruasi"><div class="pc-title" style="color:var(--rose)">🩸 Menstruasi (Hari 1–5)</div><div class="pc-desc">Lapisan rahim luruh. Mungkin terasa kram, lelah, atau mood swing. Perbanyak istirahat dan konsumsi zat besi.</div></div>
+  <div class="phase-card p-folikuler"><div class="pc-title" style="color:var(--blue)">🌱 Folikuler (Hari 6–13)</div><div class="pc-desc">Energi meningkat, mood membaik! Waktu terbaik untuk olahraga dan mulai proyek baru.</div></div>
+  <div class="phase-card p-ovulasi"><div class="pc-title" style="color:var(--orange)">🔆 Ovulasi (Hari 14–16)</div><div class="pc-desc">Puncak kesuburan. Tubuh paling bertenaga. Buat kamu yang merencanakan kehamilan, ini waktu paling tepat.</div></div>
+  <div class="phase-card p-luteal"><div class="pc-title" style="color:var(--purple)">🌙 Luteal (Hari 17–28)</div><div class="pc-desc">PMS mungkin muncul di akhir fase. Kurangi gula & garam, perbanyak tidur berkualitas.</div></div>
+
+  <div class="glass-card mt-20 mb-16">
+    <div class="gc-title">Log Gejala Hari Ini</div>
+    <div class="symptom-log-grid">
+      <div class="sym-chip" onclick="toggleSym(this)"><span>🩸</span>Kram perut</div>
+      <div class="sym-chip selected" onclick="toggleSym(this)"><span>😴</span>Lemas</div>
+      <div class="sym-chip" onclick="toggleSym(this)"><span>🤯</span>Sakit kepala</div>
+      <div class="sym-chip selected" onclick="toggleSym(this)"><span>😔</span>Mood turun</div>
+      <div class="sym-chip" onclick="toggleSym(this)"><span>🫃</span>Kembung</div>
+      <div class="sym-chip" onclick="toggleSym(this)"><span>🍫</span>Craving</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="flow-btn active" id="flow-ringan" onclick="selectFlow('ringan')">Ringan</button>
+      <button class="flow-btn" id="flow-sedang" onclick="selectFlow('sedang')">Sedang</button>
+      <button class="flow-btn" id="flow-deras" onclick="selectFlow('deras')">Deras</button>
+      <button class="flow-btn" id="flow-bercak" onclick="selectFlow('bercak')">Bercak</button>
+    </div>
+    <button class="btn-primary w-full" onclick="showToast('✓ Gejala hari ini disimpan!')">💾 Simpan Log</button>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">Riwayat Siklus <span class="gc-link" onclick="openAddCycle()">＋ Tambah</span></div>
+    <div id="cycle-history-list"></div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: DIET & GERAK ══════ -->
+<div class="page" id="page-diet">
+  <div class="page-header"><h1>🔥 Diet & Gerak</h1><p>Kalori, gerakan, dan rekomendasi olahraga harianmu</p></div>
+
+  <div class="diet-hero-card mb-20">
+    <div class="dhc-label">⚡ Target Kalori Hari Ini</div>
+    <div class="dhc-kcal">1.500 <span>kkal</span></div>
+    <div class="dhc-sub">Defisit 500 kkal · Estimasi turun ~0.5 kg/minggu</div>
+    <div class="dhc-pill">🔥 Sisa 480 kkal hari ini</div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">Kalori Hari Ini</div>
+    <div class="calorie-ring-wrap">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <circle cx="90" cy="90" r="78" fill="none" stroke="var(--line)" stroke-width="14"/>
+        <circle id="calorie-ring-fill" cx="90" cy="90" r="78" fill="none" stroke="url(#dietGrad)" stroke-width="14" stroke-dasharray="490" stroke-dashoffset="157" stroke-linecap="round" transform="rotate(-90 90 90)" style="transition:stroke-dashoffset .6s ease"/>
+        <defs><linearGradient id="dietGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#166534"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>
+      </svg>
+      <div class="calorie-ring-center"><div class="crc-val" id="diet-kcal-consumed">1.020</div><div class="crc-lbl">dari 1.500 kkal</div></div>
+    </div>
+    <div class="kcal-summary-row">
+      <div class="ksr-item green"><div id="diet-kcal-remaining">480</div><span>kkal tersisa</span></div>
+      <div class="ksr-item blue"><div id="diet-kcal-pct">68%</div><span>sudah dimakan</span></div>
+      <div class="ksr-item orange"><div>−180</div><span>kkal olahraga</span></div>
+    </div>
+  </div>
+
+  <div class="gc-title mb-12">🍽️ Rencana Makan</div>
+  <div class="meal-grid">
+    <div class="meal-slot logged" data-kcal="350" onclick="logMeal(this)">
+      <div class="ms-header"><span class="ms-type">☀️ Sarapan</span><span class="ms-kcal">350 kkal</span></div>
+      <div class="ms-name">Nasi merah + telur rebus + tumis bayam</div>
+      <div class="ms-macros"><span>K:45g</span><span>P:18g</span><span>L:8g</span></div>
+      <button class="portion-btn" onclick="event.stopPropagation();openPortionDetail('sarapan')">⚖️ Detail Porsi</button>
+    </div>
+    <div class="meal-slot logged" data-kcal="160" onclick="logMeal(this)">
+      <div class="ms-header"><span class="ms-type">🍎 Snack</span><span class="ms-kcal">160 kkal</span></div>
+      <div class="ms-name">1 apel + 10 almond</div>
+      <div class="ms-macros"><span>K:32g</span><span>P:5g</span><span>L:9g</span></div>
+      <button class="portion-btn" onclick="event.stopPropagation();openPortionDetail('snack')">⚖️ Detail Porsi</button>
+    </div>
+    <div class="meal-slot logged" data-kcal="375" onclick="logMeal(this)">
+      <div class="ms-header"><span class="ms-type">🍽️ Siang</span><span class="ms-kcal">375 kkal</span></div>
+      <div class="ms-name">Dada ayam panggang + salad + nasi merah</div>
+      <div class="ms-macros"><span>K:38g</span><span>P:32g</span><span>L:12g</span></div>
+      <button class="portion-btn" onclick="event.stopPropagation();openPortionDetail('siang')">⚖️ Detail Porsi</button>
+    </div>
+    <div class="meal-slot" data-kcal="420" onclick="logMeal(this)">
+      <div class="ms-header"><span class="ms-type">🌙 Malam</span><span class="ms-kcal">420 kkal</span></div>
+      <div class="ms-name">Ikan kakap + tempe bacem + sayur bening</div>
+      <div class="ms-macros"><span>K:35g</span><span>P:28g</span><span>L:14g</span></div>
+      <button class="portion-btn" onclick="event.stopPropagation();openPortionDetail('malam')">⚖️ Detail Porsi</button>
+    </div>
+  </div>
+
+  <div class="gc-title mt-20 mb-12">🏃 Rekomendasi Gerak Hari Ini</div>
+  <div class="tip-inline mb-12" style="background:var(--pastel-pink)">🌸 Lagi menstruasi — pilih olahraga ringan yang nyaman untukmu ya!</div>
+  <div class="exercise-list">
+    <div class="exercise-card" onclick="logExercise(this,'Jalan Santai')">
+      <div class="exc-icon" style="background:var(--pastel-blue)">🚶</div>
+      <div class="exc-info">
+        <div class="exc-name">Jalan Santai</div>
+        <div class="exc-detail">20–30 menit · ~2.500–3.000 langkah · −120 kkal</div>
+        <div class="exc-badge">😌 Cocok saat menstruasi</div>
+      </div>
+      <button class="exc-log">+ Catat</button>
+    </div>
+    <div class="exercise-card" onclick="logExercise(this,'Yoga Ringan')">
+      <div class="exc-icon" style="background:var(--pastel-purple)">🧘</div>
+      <div class="exc-info">
+        <div class="exc-name">Yoga / Stretching</div>
+        <div class="exc-detail">15 menit · Bantu kurangi kram · −60 kkal</div>
+        <div class="exc-badge">🌸 Bantu redakan kram</div>
+      </div>
+      <button class="exc-log">+ Catat</button>
+    </div>
+    <div class="exercise-card" onclick="logExercise(this,'Sepeda Santai')">
+      <div class="exc-icon" style="background:var(--pastel-green)">🚴</div>
+      <div class="exc-info">
+        <div class="exc-name">Sepeda Santai</div>
+        <div class="exc-detail">20 menit · Intensitas rendah · −100 kkal</div>
+        <div class="exc-badge">💪 Jaga kebugaran</div>
+      </div>
+      <button class="exc-log">+ Catat</button>
+    </div>
+  </div>
+
+  <div class="glass-card mt-16 mb-16">
+    <div class="gc-title">👣 Tracker Langkah</div>
+    <div class="step-display">
+      <div class="step-num" id="step-count">4.280</div>
+      <div class="step-target">dari 8.000 langkah target</div>
+    </div>
+    <div class="prog-track mb-8"><div class="prog-fill" style="width:53.5%;background:linear-gradient(90deg,var(--blue),var(--teal))"></div></div>
+    <div style="font-size:12px;color:var(--muted)">Sisa <b>3.720 langkah</b> — ayo jalan-jalan dikit!</div>
+    <button class="btn-ghost mt-12 w-full" onclick="addSteps()">+ Tambah Langkah Manual</button>
+  </div>
+
+  <div class="glass-card mb-16" style="background:linear-gradient(135deg,var(--pastel-blue),#fff)">
+    <div class="gc-title" style="color:var(--blue)">📏 BMI & Kebutuhan Kalori</div>
+    <div class="bmi-form-grid">
+      <div><label class="form-label">Berat (kg)</label><input id="diet-weight" type="number" value="62" class="input-field"></div>
+      <div><label class="form-label">Tinggi (cm)</label><input id="diet-height" type="number" value="158" class="input-field"></div>
+      <div><label class="form-label">Umur</label><input id="diet-age" type="number" value="28" class="input-field"></div>
+      <div><label class="form-label">Aktivitas</label>
+        <select id="diet-activity" class="input-field">
+          <option value="1.2">Sangat ringan</option>
+          <option value="1.375" selected>Ringan</option>
+          <option value="1.55">Sedang</option>
+          <option value="1.725">Aktif banget</option>
+        </select>
+      </div>
+    </div>
+    <div><label class="form-label">Tujuan</label>
+      <select id="diet-goal" class="input-field mb-12">
+        <option value="deficit" selected>🔥 Turun Berat (defisit 500 kkal)</option>
+        <option value="maintain">⚖️ Pertahankan Berat</option>
+        <option value="bulk">💪 Naik Berat (surplus 300 kkal)</option>
+      </select>
+    </div>
+    <button class="btn-primary w-full mb-16" onclick="recalcDiet()">Hitung →</button>
+    <div style="text-align:center">
+      <div class="bmi-big" id="bmi-val">24.9</div>
+      <div class="bmi-cat" id="bmi-cat">Ideal ✓</div>
+    </div>
+    <div class="bmi-scale-bar mt-12">
+      <div style="background:#93c5fd;flex:2.5"></div>
+      <div style="background:#4ade80;flex:6.5"></div>
+      <div style="background:#fbbf24;flex:5"></div>
+      <div style="background:#f87171;flex:5"></div>
+    </div>
+    <div class="bmi-labels"><span>Kurus</span><span>Normal</span><span>Lebih</span><span>Obesitas</span></div>
+    <div class="bmi-pointer-row"><span class="bmi-ptr" id="bmi-pointer" style="left:54%">▲</span></div>
+    <div class="tdee-row mt-12"><span>Total TDEE</span><b id="tdee-val">1.993 kkal</b></div>
+    <div class="tdee-row"><span>Target Harianmu</span><b id="diet-target-val">1.500 kkal</b></div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">⚖️ Log Berat Badan <span class="gc-link" onclick="showToast('Tambah berat badan baru')">＋ Catat</span></div>
+    <div class="weight-item"><div class="wi-num">62.0 kg</div><div class="wi-date">Rab, 25 Jun 2026</div><div class="wi-trend">↓ −0.3 kg</div></div>
+    <div class="weight-item"><div class="wi-num">62.3 kg</div><div class="wi-date">Sen, 23 Jun 2026</div><div class="wi-trend">↓ −0.2 kg</div></div>
+    <div class="tip-inline mt-8">💡 Berat naik sedikit saat menstruasi itu normal ya (retensi cairan) — jangan panik!</div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: SLEEP ══════ -->
+<div class="page" id="page-sleep">
+  <div class="page-header"><h1>😴 Tidurku</h1><p>Analisis kualitas tidurmu untuk energi optimal</p></div>
+
+  <div class="sleep-hero-card mb-20">
+    <div class="shc-top">😴 Tadi Malam</div>
+    <div class="sleep-score">82 <span>/100</span></div>
+    <div class="sleep-dur">7 jam 45 menit · Tidur cukup ✨</div>
+    <div class="sleep-stats-row">
+      <div class="ssl-item"><b>22:30</b><span>Tidur</span></div>
+      <div class="ssl-item"><b>06:15</b><span>Bangun</span></div>
+      <div class="ssl-item"><b>92%</b><span>Efisiensi</span></div>
+    </div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">Catat Tidur Malam Ini</div>
+    <div class="sleep-form-row">
+      <div><label class="form-label">🌙 Jam Tidur</label><input id="sleep-bed" type="time" value="22:30" class="input-field" oninput="calcSleepPreview()"></div>
+      <div><label class="form-label">🌅 Jam Bangun</label><input id="sleep-wake" type="time" value="06:15" class="input-field" oninput="calcSleepPreview()"></div>
+    </div>
+    <div class="sleep-preview-card" id="sleep-preview">
+      <div class="spc-dur" id="sleep-dur-preview">7.75 jam</div>
+      <div class="spc-qual" id="sleep-qual-preview">😊 Prediksi: Tidur Baik</div>
+      <div class="spc-note" id="sleep-note-preview">Durasi ideal! Tubuh & otak akan recovery dengan baik.</div>
+    </div>
+    <div class="sleep-quality-btns">
+      <button onclick="showToast('Tidur buruk dicatat 😵')">😵 Buruk</button>
+      <button onclick="showToast('Tidur cukup dicatat 😐')">😐 Cukup</button>
+      <button class="active" onclick="showToast('Tidur baik dicatat 😊')">😊 Baik</button>
+    </div>
+    <button class="btn-primary w-full mt-8" onclick="logSleep()" style="background:var(--purple)">💾 Simpan Catatan Tidur</button>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">Fase Tidur (Estimasi)</div>
+    <div class="sleep-timeline">
+      <div class="sleep-seg deep" style="flex:2">Deep</div>
+      <div class="sleep-seg light" style="flex:1.5">Light</div>
+      <div class="sleep-seg rem" style="flex:1.5">REM</div>
+      <div class="sleep-seg deep" style="flex:1.5">Deep</div>
+      <div class="sleep-seg light" style="flex:1">Light</div>
+      <div class="sleep-seg rem" style="flex:1">REM</div>
+      <div class="sleep-seg awake" style="flex:.5">~</div>
+    </div>
+    <div class="sleep-time-row"><span>22:30</span><span>00:30</span><span>02:30</span><span>04:30</span><span>06:15</span></div>
+  </div>
+
+  <div class="sleep-tip-card" onclick="rotateSleepTip()">
+    <div class="stc-icon">🌙</div>
+    <div>
+      <div class="stc-label">Tips Tidur</div>
+      <div class="stc-text" id="sleep-tip-text">Hindari layar HP 30 menit sebelum tidur & atur suhu kamar 18–22°C.</div>
+    </div>
+    <div class="stc-tap">ketuk ›</div>
+  </div>
+
+  <div class="glass-card mt-16 mb-16">
+    <div class="gc-title">Riwayat 7 Hari</div>
+    <div class="sleep-log-item"><div class="sli-date"><b>25</b><span>Jun</span></div><div class="sli-info"><div class="sli-dur">7j 45m</div><div class="sli-time">22:30 → 06:15</div></div><span class="sleep-badge good">Baik</span></div>
+    <div class="sleep-log-item"><div class="sli-date"><b>24</b><span>Jun</span></div><div class="sli-info"><div class="sli-dur">7j 15m</div><div class="sli-time">23:00 → 06:15</div></div><span class="sleep-badge good">Baik</span></div>
+    <div class="sleep-log-item"><div class="sli-date"><b>23</b><span>Jun</span></div><div class="sli-info"><div class="sli-dur">6j 30m</div><div class="sli-time">23:45 → 06:15</div></div><span class="sleep-badge fair">Cukup</span></div>
+    <div class="sleep-log-item"><div class="sli-date"><b>22</b><span>Jun</span></div><div class="sli-info"><div class="sli-dur">8j 00m</div><div class="sli-time">22:00 → 06:00</div></div><span class="sleep-badge good">Baik</span></div>
+    <div class="sleep-log-item"><div class="sli-date"><b>21</b><span>Jun</span></div><div class="sli-info"><div class="sli-dur">5j 30m</div><div class="sli-time">01:00 → 06:30</div></div><span class="sleep-badge poor">Kurang</span></div>
+  </div>
+  <div class="insight-chip">🔍 Rata-rata tidurmu 7j 12m. Tidur lebih pendek sebelum menstruasi itu normal karena perubahan hormon!</div>
+</div>
+
+<!-- ══════ PAGE: JURNAL (MOOD) ══════ -->
+<div class="page" id="page-jurnal">
+  <div class="page-header"><h1>📓 Mood Journal</h1><p>Tulis perasaanmu — gak ada judgment di sini 💙</p></div>
+
+  <div class="mood-card mb-20">
+    <div class="mood-card-title">Hari ini kamu ngerasa...</div>
+    <div class="mood-emoji-big" id="mood-emoji-big">😕</div>
+    <div class="mood-val-row">
+      <div class="mood-big-num" id="mood-val">4</div>
+      <div class="mood-big-lbl" id="mood-lbl">Kurang enak</div>
+    </div>
+    <div class="mood-scale-row">
+      <div class="mood-seg active" style="background:#4ade80" onclick="setMoodLevel(1)"></div>
+      <div class="mood-seg" style="background:#86efac" onclick="setMoodLevel(2)"></div>
+      <div class="mood-seg" style="background:#a3e635" onclick="setMoodLevel(3)"></div>
+      <div class="mood-seg" style="background:#fbbf24" onclick="setMoodLevel(4)"></div>
+      <div class="mood-seg" style="background:#fb923c" onclick="setMoodLevel(5)"></div>
+      <div class="mood-seg" style="background:#f87171" onclick="setMoodLevel(6)"></div>
+      <div class="mood-seg" style="background:#ef4444" onclick="setMoodLevel(7)"></div>
+      <div class="mood-seg" style="background:#dc2626" onclick="setMoodLevel(8)"></div>
+      <div class="mood-seg" style="background:#b91c1c" onclick="setMoodLevel(9)"></div>
+      <div class="mood-seg" style="background:#7f1d1d" onclick="setMoodLevel(10)"></div>
+    </div>
+    <div class="mood-scale-labels"><span>Luar biasa 😄</span><span>Hari berat 😭</span></div>
+    <div class="mood-pattern-notice" id="mood-pattern-notice">
+      🌸 Mood turun saat menstruasi itu sangat wajar! Hormon lagi berubah — coba istirahat cukup & ngemil yang enak ya 💕
+    </div>
+  </div>
+
+  <div class="affirmation-tap" onclick="nextAffirmation()">
+    <div class="aff-sparkle">✨</div>
+    <div class="aff-text" id="jurnal-affirmation">Kamu udah lakuin yang terbaik hari ini.</div>
+    <div class="aff-hint">Ketuk untuk kata-kata baru 💙</div>
+  </div>
+
+  <div class="jurnal-card mb-20">
+    <div class="jc-date">✏️ Rabu, 25 Juni 2026</div>
+    <textarea class="jurnal-textarea" placeholder="Cerita apa aja di sini — gejala baru, perasaan, atau hal yang mau kamu ingat..."></textarea>
+    <div class="jc-bottom">
+      <div>
+        <div class="form-label mb-4">Ekspresi hari ini:</div>
+        <div class="jmood-row">
+          <div class="jmood-btn" onclick="selectJMood(this)">😄</div>
+          <div class="jmood-btn selected" onclick="selectJMood(this)">🙂</div>
+          <div class="jmood-btn" onclick="selectJMood(this)">😐</div>
+          <div class="jmood-btn" onclick="selectJMood(this)">😔</div>
+          <div class="jmood-btn" onclick="selectJMood(this)">😢</div>
+        </div>
+      </div>
+      <button class="btn-soft purple" onclick="showToast('📓 Catatan tersimpan!')">Simpan</button>
+    </div>
+  </div>
+
+  <div class="tag-row mb-20">
+    <span class="tag-chip purple" onclick="showToast('Tag ditambahkan')">💊 Obat</span>
+    <span class="tag-chip green" onclick="showToast('Tag ditambahkan')">🏃 Olahraga</span>
+    <span class="tag-chip amber" onclick="showToast('Tag ditambahkan')">😴 Kurang Tidur</span>
+    <span class="tag-chip pink" onclick="showToast('Tag ditambahkan')">🌸 Menstruasi</span>
+    <span class="tag-chip teal" onclick="showToast('Tag ditambahkan')">🔥 Diet</span>
+    <span class="tag-chip blue" onclick="showToast('Tag ditambahkan')">😊 Hari Baik</span>
+    <span class="tag-chip" onclick="showToast('Tag ditambahkan')">🍫 Craving</span>
+    <span class="tag-chip" onclick="showToast('Tag ditambahkan')">☕ Kafein</span>
+  </div>
+
+  <div class="glass-card mb-20" style="background:linear-gradient(135deg,var(--pastel-blue),#fff)">
+    <div class="gc-title" style="color:var(--teal)">🌬️ Mau Rileks Sebentar? (4-7-8)</div>
+    <div class="breathing-steps">
+      <div class="bs-item"><span class="bs-num">1</span>Tarik napas lewat hidung — <b>4 detik</b></div>
+      <div class="bs-item"><span class="bs-num">2</span>Tahan napas — <b>7 detik</b></div>
+      <div class="bs-item"><span class="bs-num">3</span>Hembuskan perlahan — <b>8 detik</b></div>
+    </div>
+    <button class="btn-soft teal w-full mt-12" onclick="startBreathing()">▶ Mulai (4 kali)</button>
+  </div>
+
+  <div class="gc-title mb-12">Catatan Sebelumnya</div>
+  <div class="entry-card"><div class="ec-header"><span class="ec-date">Sel, 24 Jun 2026</span><span>🙂</span></div><div class="ec-text">Hari ini lumayan. Obat pagi tidak terlupa. Kram sedikit berkurang. Jalan kaki 20 menit sore hari, badan lebih ringan.</div><div class="ec-tags"><span>💊 Obat</span><span>🌸 Mens</span><span>🔥 Diet</span></div></div>
+  <div class="entry-card"><div class="ec-header"><span class="ec-date">Sen, 23 Jun 2026</span><span>😔</span></div><div class="ec-text">Menstruasi mulai hari ini. Kram cukup kuat pagi hari. Gula darah pagi 148 — sedikit lebih tinggi dari biasanya.</div><div class="ec-tags"><span>🌸 Mens</span><span>💊 Obat</span></div></div>
+  <div class="entry-card"><div class="ec-header"><span class="ec-date">Min, 22 Jun 2026</span><span>😄</span></div><div class="ec-text">Weekend menyenangkan. Masak sendiri — tumis brokoli dan ayam panggang. Tidur 8 jam. Gula darah 128, terendah minggu ini! 🎉</div><div class="ec-tags"><span>🥗 Sehat</span><span>😴 Tidur Cukup</span></div></div>
+</div>
+
+<!-- ══════ PAGE: NUTRISI & HIDRASI ══════ -->
+<div class="page" id="page-gizi">
+  <div class="page-header"><h1>🥗 Nutrisi & Hidrasi</h1><p>Pantau asupan gizi dan air minummu</p></div>
+
+  <div class="glass-card mb-16" style="background:linear-gradient(135deg,var(--pastel-green),#fff)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <span style="font-size:14px;font-weight:700;color:var(--teal)">🔥 Kalori Hari Ini</span>
+      <span class="badge-pill green">1.420 / 1.800 kkal</span>
+    </div>
+    <div class="prog-track mb-6"><div class="prog-fill" style="width:79%"></div></div>
+    <p style="font-size:12px;color:var(--muted)">Sisa 380 kkal</p>
+  </div>
+
+  <div class="gc-title mb-12">Makronutrien Hari Ini</div>
+  <div class="macro-row mb-20">
+    <div class="macro-item"><div class="macro-num" style="color:var(--blue)">148g</div><div class="macro-lbl">Karbohidrat</div><div class="macro-sub">Target 200g</div><div class="macro-bar"><div style="width:74%;background:var(--blue)"></div></div></div>
+    <div class="macro-item"><div class="macro-num" style="color:var(--green)">72g</div><div class="macro-lbl">Protein</div><div class="macro-sub">Target 80g</div><div class="macro-bar"><div style="width:90%;background:var(--green)"></div></div></div>
+    <div class="macro-item"><div class="macro-num" style="color:var(--amber)">41g</div><div class="macro-lbl">Lemak</div><div class="macro-sub">Target 60g</div><div class="macro-bar"><div style="width:68%;background:var(--amber)"></div></div></div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">Nutrisi Penting</div>
+    <div class="nutrisi-item"><span>🩸</span><div class="ni-info"><span>Zat Besi</span><span style="color:var(--amber)">10/18mg</span></div><div class="ni-bar"><div style="width:56%;background:var(--amber)"></div></div></div>
+    <div class="nutrisi-item"><span>🦴</span><div class="ni-info"><span>Kalsium</span><span style="color:var(--green)">820/1000mg</span></div><div class="ni-bar"><div style="width:82%;background:var(--green)"></div></div></div>
+    <div class="nutrisi-item"><span>☀️</span><div class="ni-info"><span>Vitamin D</span><span style="color:var(--blue)">600/800 IU</span></div><div class="ni-bar"><div style="width:75%;background:var(--blue)"></div></div></div>
+    <div class="nutrisi-item"><span>🫀</span><div class="ni-info"><span>Folat</span><span style="color:var(--purple)">320/400mcg</span></div><div class="ni-bar"><div style="width:80%;background:var(--purple)"></div></div></div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">💧 Hidrasi</div>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px">
+      <div class="water-big" id="water-num">5</div>
+      <div><b>dari 8 gelas</b><p style="font-size:12px;color:var(--muted)">Perbanyak minum saat menstruasi ya!</p></div>
+    </div>
+    <div class="water-glasses" id="water-glasses"></div>
+    <button class="btn-soft blue mt-12 w-full" onclick="addWater()">＋ Tambah 1 Gelas</button>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="gc-title">🍽️ Rekomendasi Makanan Hari Ini</div>
+    <div class="tip-inline mb-8" style="background:var(--pastel-pink)">🌸 Lagi menstruasi — prioritaskan makanan kaya zat besi!</div>
+    <div class="food-rec-grid">
+      <div class="food-rec-item"><div class="fri-icon">🥬</div><div><b>Bayam</b><span>Zat besi tinggi</span></div></div>
+      <div class="food-rec-item"><div class="fri-icon">🫘</div><div><b>Kacang Merah</b><span>Zat besi + protein</span></div></div>
+      <div class="food-rec-item"><div class="fri-icon">🍫</div><div><b>Dark Chocolate</b><span>Mood booster!</span></div></div>
+      <div class="food-rec-item"><div class="fri-icon">🐟</div><div><b>Ikan Salmon</b><span>Omega-3 anti kram</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: GOALS ══════ -->
+<div class="page" id="page-goals">
+  <div class="page-header"><h1>🏆 Goals-ku</h1><p>Kumpulkan poin & raih badge kesehatanmu!</p></div>
+  <div class="goals-hero-card mb-20">
+    <div class="ghc-label">⭐ Total Poin</div>
+    <div class="ghc-points" id="goals-points">1.240</div>
+    <div class="ghc-lbl">poin terkumpul</div>
+    <div class="ghc-level">🥈 Silver Health Hero</div>
+  </div>
+
+  <div class="glass-card mb-16">
+    <div class="level-row"><span class="level-name">🥈 Silver → 🥇 Gold Champion</span></div>
+    <div class="level-xp"><span>1.240 XP</span><span>Target: 2.000 XP</span></div>
+    <div class="prog-track mb-8"><div class="prog-fill orange-fill" style="width:62%"></div></div>
+    <p style="font-size:12px;color:var(--muted)">760 XP lagi untuk naik level!</p>
+  </div>
+
+  <div class="goals-section-header">
+    <span>Tantangan Harian</span>
+    <button class="btn-soft amber sm" onclick="openAddGoal()">＋ Buat Tantangan</button>
+  </div>
+  <div id="goals-list-daily"></div>
+
+  <div class="goals-section-header mt-16"><span>Tantangan Mingguan</span></div>
+  <div id="goals-list-weekly"></div>
+
+  <div class="glass-card mt-20 mb-16">
+    <div class="gc-title">🔥 Streak 14 Hari</div>
+    <div class="streak-cal">
+      <div class="sc-dot done"></div><div class="sc-dot done"></div><div class="sc-dot done"></div><div class="sc-dot done"></div><div class="sc-dot done"></div><div class="sc-dot done"></div><div class="sc-dot done"></div>
+      <div class="sc-dot done"></div><div class="sc-dot done"></div><div class="sc-dot miss"></div><div class="sc-dot done"></div><div class="sc-dot done"></div><div class="sc-dot done"></div><div class="sc-dot today"></div>
+    </div>
+    <div class="streak-legend"><span><i class="sl-dot" style="background:var(--green)"></i>Selesai</span><span><i class="sl-dot" style="background:var(--orange)"></i>Hari ini</span><span><i class="sl-dot" style="background:#fca5a5"></i>Terlewat</span></div>
+  </div>
+
+  <div class="gc-title mb-12">🏅 Badge Koleksiku</div>
+  <div class="badge-grid">
+    <div class="badge-item earned"><div class="bi-icon">🔥</div><div class="bi-name">7-Day Streak</div></div>
+    <div class="badge-item earned"><div class="bi-icon">💊</div><div class="bi-name">Med Master</div></div>
+    <div class="badge-item earned"><div class="bi-icon">🥗</div><div class="bi-name">Diet Starter</div></div>
+    <div class="badge-item earned"><div class="bi-icon">💧</div><div class="bi-name">Hydrated</div></div>
+    <div class="badge-item locked"><div class="bi-icon">🏆</div><div class="bi-name">Gold Hero</div></div>
+    <div class="badge-item locked"><div class="bi-icon">💪</div><div class="bi-name">Fit Month</div></div>
+    <div class="badge-item locked"><div class="bi-icon">🧠</div><div class="bi-name">Zen Master</div></div>
+    <div class="badge-item locked"><div class="bi-icon">😴</div><div class="bi-name">Sleep Pro</div></div>
+  </div>
+</div>
+
+<!-- ══════ PAGE: HASIL LAB ══════ -->
+<div class="page" id="page-lab">
+  <div class="page-header"><h1>🔬 Hasil Lab</h1><p>Simpan & lihat hasil pemeriksaanmu</p></div>
+
+  <!-- Simplified header — no jargon -->
+  <div class="lab-hero-card mb-16">
+    <div class="lhc-title">Pemeriksaan Terakhir</div>
+    <div class="lhc-sub">Jum, 28 Maret 2026 · RS Dr. Cipto Mangunkusumo</div>
+    <div class="lhc-summary">
+      <div class="lhs-item"><b>14</b><span>Total Tes</span></div>
+      <div class="lhs-item"><b>10</b><span>Normal ✅</span></div>
+      <div class="lhs-item" style="color:#fcd34d"><b>3</b><span>Perlu Pantau</span></div>
+      <div class="lhs-item" style="color:#f87171"><b>1</b><span>Diskusi Dokter</span></div>
+    </div>
+  </div>
+
+  <!-- Friendly reminder — replaces clinical disclaimer -->
+  <div class="lab-friendly-banner mb-16">
+    <div class="lfb-icon">💡</div>
+    <div class="lfb-text">
+      <b>Catatan singkat:</b> Angka di sini hanyalah catatan pribadimu, bukan diagnosa. Kalau ada yang bikin penasaran atau khawatir, tanya doktermu atau langsung chat MediAI ya!
+      <button class="lfb-ai-btn" onclick="navigate('ai');setTimeout(()=>{ document.getElementById('ai-input').value='Tolong jelaskan hasil lab darahku secara sederhana'; sendAiMessage(); },300)">🤖 Tanya MediAI →</button>
+    </div>
+  </div>
+
+  <!-- Simplified Lab Rows -->
+  <div class="lab-section-title">🩸 Darah</div>
+
+  <div class="lab-simple-card normal">
+    <div class="lsc-left">
+      <div class="lsc-name">Hemoglobin (Hb)</div>
+      <div class="lsc-note">Protein pembawa oksigen dalam darah</div>
+    </div>
+    <div class="lsc-right">
+      <div class="lsc-val normal-val">12.8 <span>g/dL</span></div>
+      <div class="lsc-badge ok">✅ Normal</div>
+    </div>
+  </div>
+
+  <div class="lab-simple-card warning">
+    <div class="lsc-left">
+      <div class="lsc-name">Zat Besi (Ferritin)</div>
+      <div class="lsc-note">Cadangan zat besi dalam tubuh</div>
+    </div>
+    <div class="lsc-right">
+      <div class="lsc-val warn-val">11.2 <span>ng/mL</span></div>
+      <div class="lsc-badge warn">⚠️ Agak Rendah</div>
+    </div>
+    <div class="lsc-tip">💡 Perbanyak bayam, daging merah, dan kacang-kacangan. Diskusi ke dokter di kontrol berikutnya ya!</div>
+  </div>
+
+  <div class="lab-simple-card normal">
+    <div class="lsc-left">
+      <div class="lsc-name">Trombosit</div>
+      <div class="lsc-note">Sel pembekuan darah</div>
+    </div>
+    <div class="lsc-right">
+      <div class="lsc-val normal-val">287.000 <span>/µL</span></div>
+      <div class="lsc-badge ok">✅ Normal</div>
+    </div>
+  </div>
+
+  <div class="lab-section-title mt-16">🍭 Gula Darah</div>
+
+  <div class="lab-simple-card critical">
+    <div class="lsc-left">
+      <div class="lsc-name">HbA1c</div>
+      <div class="lsc-note">Rata-rata gula darah 3 bulan terakhir</div>
+    </div>
+    <div class="lsc-right">
+      <div class="lsc-val crit-val">7.2 <span>%</span></div>
+      <div class="lsc-badge crit">🔴 Diskusi Dokter</div>
+    </div>
+    <div class="lsc-tip">💬 Target dokter biasanya di bawah 7%. Angka ini sedikit di atasnya — pastikan bahas ini di kontrol 30 Juni!</div>
+  </div>
+
+  <div class="lab-simple-card warning">
+    <div class="lsc-left">
+      <div class="lsc-name">Gula Darah Puasa</div>
+      <div class="lsc-note">Kadar gula saat perut kosong</div>
+    </div>
+    <div class="lsc-right">
+      <div class="lsc-val warn-val">142 <span>mg/dL</span></div>
+      <div class="lsc-badge warn">⚠️ Perlu Pantau</div>
+    </div>
+    <div class="lsc-tip">💡 Angka normal di bawah 100. Terus jaga pola makan dan minum Metformin rutin ya!</div>
+  </div>
+
+  <div class="lab-section-title mt-16">💛 Kolesterol</div>
+
+  <div class="lab-simple-card normal">
+    <div class="lsc-left">
+      <div class="lsc-name">Total Kolesterol</div>
+      <div class="lsc-note">Lemak total dalam darah</div>
+    </div>
+    <div class="lsc-right">
+      <div class="lsc-val normal-val">182 <span>mg/dL</span></div>
+      <div class="lsc-badge ok">✅ Normal</div>
+    </div>
+  </div>
+
+  <div class="lab-simple-card normal">
+    <div class="lsc-left">
+      <div class="lsc-name">HDL (Kolesterol Baik)</div>
+      <div class="lsc-note">Membersihkan kolesterol jahat</div>
+    </div>
+    <div class="lsc-right">
+      <div class="lsc-val normal-val">58 <span>mg/dL</span></div>
+      <div class="lsc-badge ok">✅ Bagus!</div>
+    </div>
+  </div>
+
+  <div class="lab-simple-card warning">
+    <div class="lsc-left">
+      <div class="lsc-name">LDL (Kolesterol Jahat)</div>
+      <div class="lsc-note">Bisa menumpuk di pembuluh darah</div>
+    </div>
+    <div class="lsc-right">
+      <div class="lsc-val warn-val">108 <span>mg/dL</span></div>
+      <div class="lsc-badge warn">⚠️ Perlu Pantau</div>
+    </div>
+    <div class="lsc-tip">💡 Kurangi gorengan dan makanan berlemak. Target untuk penderita diabetes di bawah 100 ya!</div>
+  </div>
+
+  <div class="glass-card mt-20 mb-16" style="background:linear-gradient(135deg,var(--pastel-purple),rgba(255,255,255,.8));border-color:#ddd6fe">
+    <div class="gc-title" style="color:var(--purple-d)">🤖 Mau penjelasan lebih lanjut?</div>
+    <p style="font-size:13.5px;color:var(--ink-2);line-height:1.6;margin-bottom:12px">Tanyakan langsung ke MediAI — asisten AI-mu yang bisa jelasin hasil lab dengan bahasa yang mudah dipahami!</p>
+    <button class="btn-primary w-full" onclick="navigate('ai');setTimeout(()=>{ document.getElementById('ai-input').value='Tolong jelaskan hasil lab darahku secara sederhana dan apa yang perlu aku lakukan'; sendAiMessage(); },300)">🤖 Tanya MediAI tentang hasil labku</button>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-bottom:16px">
+    <button class="btn-ghost" style="flex:1" onclick="openUploadLab()">📎 Upload Hasil Lab</button>
+    <button class="btn-soft teal" style="flex:1" onclick="showToast('Laporan PDF disiapkan...')">📄 Unduh PDF</button>
+  </div>
+</div>
+
+<!-- ══════ PAGE: AI ASSISTANT (merged with Cek Kondisi) ══════ -->
+<div class="page" id="page-ai">
+  <div class="page-header"><h1>🤖 Tanya MediAI</h1><p>Cek kondisi & tanya info kesehatan — asisten pintarmu!</p></div>
+
+  <div class="ai-disclaimer mb-16">
+    <div class="aidisc-icon">🛡️</div>
+    <div class="aidisc-text">MediAI memberikan informasi kesehatan umum dan membantu cek gejalamu — <b>bukan diagnosa medis</b>. Untuk kondisi serius, selalu konsultasi ke dokter ya!</div>
+  </div>
+
+  <!-- Quick symptom check section -->
+  <div class="ai-quick-check mb-16">
+    <div class="aqc-title">🩺 Ada keluhan hari ini?</div>
+    <div class="aqc-chips">
+      <button class="aqc-chip" onclick="sendSymptomQ('Aku pusing dari tadi pagi, kira-kira kenapa ya dan apa yang perlu aku lakukan?')">😵 Pusing</button>
+      <button class="aqc-chip" onclick="sendSymptomQ('Aku merasa lemas dan lelah banget hari ini. Apa penyebabnya dan apa yang bisa aku lakukan?')">😴 Lemas</button>
+      <button class="aqc-chip" onclick="sendSymptomQ('Perutku mual dari tadi. Apa yang perlu aku lakukan dan kapan harus ke dokter?')">🤢 Mual</button>
+      <button class="aqc-chip" onclick="sendSymptomQ('Gula darahku naik. Apa yang bisa aku lakukan sekarang untuk membantu menurunkannya?')">🩸 Gula Naik</button>
+      <button class="aqc-chip" onclick="sendSymptomQ('Aku kram perut karena lagi menstruasi. Ada tips untuk meredakannya?')">🌸 Kram Haid</button>
+      <button class="aqc-chip" onclick="sendSymptomQ('Kepalaku sakit. Ini bisa karena apa ya dan apa yang bisa aku lakukan?')">🤕 Sakit Kepala</button>
+    </div>
+  </div>
+
+  <div class="gc-title mb-12">💬 Atau tanya langsung:</div>
+  <div class="ai-suggestions mb-16">
+    <button class="ai-sug-chip" onclick="sendSuggestedQ(this)">Apa itu HbA1c dan artinya?</button>
+    <button class="ai-sug-chip" onclick="sendSuggestedQ(this)">Cara atur makan buat penderita diabetes</button>
+    <button class="ai-sug-chip" onclick="sendSuggestedQ(this)">Kenapa gula darah naik setelah makan?</button>
+    <button class="ai-sug-chip" onclick="sendSuggestedQ(this)">Tips olahraga saat menstruasi</button>
+    <button class="ai-sug-chip" onclick="sendSuggestedQ(this)">Apa efek samping Metformin?</button>
+    <button class="ai-sug-chip" onclick="sendSuggestedQ(this)">Makanan yang baik untuk tekanan darah</button>
+    <button class="ai-sug-chip" onclick="sendSuggestedQ(this)">Jelaskan hasil lab darahku</button>
+  </div>
+
+  <div class="ai-chat-window" id="ai-chat-window">
+    <div class="ai-msg bot">
+      <div class="ai-avatar">🤖</div>
+      <div class="ai-bubble">
+        <p>Halo Siti! 👋 Aku MediAI, asisten info kesehatanmu.</p>
+        <p>Aku bisa bantu kamu:</p>
+        <ul>
+          <li>Cek gejala yang kamu rasakan</li>
+          <li>Menjelaskan hasil lab atau istilah medis</li>
+          <li>Info tentang obat-obatan yang kamu konsumsi</li>
+          <li>Tips gaya hidup sehat untuk kondisimu</li>
+        </ul>
+        <p>Tapi ingat ya — untuk keputusan medis, selalu andalkan doktermu! 💙</p>
+        <p>Ada yang mau ditanyakan atau ada keluhan hari ini?</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-input-area">
+    <textarea class="ai-input-field" id="ai-input" placeholder="Ketik pertanyaan atau ceritain keluhanmu..." rows="1" onkeydown="handleAiKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="ai-send-btn" onclick="sendAiMessage()" id="ai-send-btn">→</button>
+  </div>
+  <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px">MediAI menggunakan AI — selalu verifikasi info penting ke dokter 🩺</p>
+</div>
+
+<!-- ══════ PAGE: SETTINGS ══════ -->
+<div class="page" id="page-settings">
+  <div class="page-header"><h1>⚙️ Pengaturan</h1><p>Sesuaikan MediCare sesuai kebutuhanmu</p></div>
+
+  <div class="profile-card mb-24" id="profile-card-display">
+    <div class="profile-avatar-wrap">
+      <div class="profile-avatar" id="profile-avatar-display">SR</div>
+      <button class="avatar-edit-btn" onclick="triggerAvatarUpload()" title="Ganti foto">📷</button>
+      <input type="file" id="avatar-upload-input" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+    </div>
+    <div class="profile-info">
+      <div class="profile-name" id="profile-name-display">Siti Rahayu</div>
+      <div class="profile-meta" id="profile-gender-display">♀ Perempuan · <span id="profile-age-display">28</span> tahun</div>
+      <div class="profile-meta" id="profile-email-display">📧 siti.rahayu@email.com</div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Data Diri</div>
+    <div class="glass-card">
+      <div class="form-group"><label class="form-label">Nama Lengkap</label><input id="set-name" type="text" value="Siti Rahayu" class="input-field" oninput="liveUpdateProfile()"></div>
+      <div class="form-row-2">
+        <div><label class="form-label">Jenis Kelamin</label>
+          <select id="set-gender" class="input-field" onchange="liveUpdateProfile()">
+            <option value="female" selected>♀ Perempuan</option>
+            <option value="male">♂ Laki-laki</option>
+          </select>
+        </div>
+        <div><label class="form-label">Tanggal Lahir</label><input id="set-dob" type="date" value="1998-03-15" class="input-field" oninput="liveUpdateProfile()"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input id="set-email" type="email" value="siti.rahayu@email.com" class="input-field" oninput="liveUpdateProfile()"></div>
+      <!-- Live age display -->
+      <div class="age-display-box" id="age-display-box">
+        <span class="adb-icon">🎂</span>
+        <span id="age-display-text">Usia: <b>28 tahun</b> (15 Maret 1998)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Kondisi Kesehatan Utama</div>
+    <div class="glass-card">
+      <div class="health-cond-grid" id="health-cond-grid">
+        <div class="hcg-chip selected" onclick="toggleHealthCond(this)">🍭 Diabetes Tipe 2</div>
+        <div class="hcg-chip selected" onclick="toggleHealthCond(this)">❤️ Hipertensi</div>
+        <div class="hcg-chip" onclick="toggleHealthCond(this)">❤️ Penyakit Jantung</div>
+        <div class="hcg-chip" onclick="toggleHealthCond(this)">🫁 Asma / Paru</div>
+        <div class="hcg-chip" onclick="toggleHealthCond(this)">🦴 Asam Urat</div>
+        <div class="hcg-chip" onclick="toggleHealthCond(this)">🧠 Migrain</div>
+        <div class="hcg-chip" onclick="toggleHealthCond(this)">🩸 Anemia</div>
+        <div class="hcg-chip" onclick="toggleHealthCond(this)">🦋 Tiroid</div>
+        <div class="hcg-chip" onclick="toggleHealthCond(this)">🏥 Kolesterol</div>
+        <div class="hcg-chip" onclick="toggleHealthCond(this)">🌸 PCOS / Hormonal</div>
+      </div>
+      <div class="other-cond-wrap mt-12">
+        <label class="form-label">Kondisi lainnya</label>
+        <input type="text" id="other-cond-input" class="input-field" placeholder="Misal: Maag, Vertigo...">
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Target Kesehatanku</div>
+    <div class="glass-card">
+      <div class="form-row-2">
+        <div><label class="form-label">🔥 Target Kalori (kkal)</label><input id="set-diet-target" type="number" value="1500" class="input-field"></div>
+        <div><label class="form-label">😴 Target Tidur (jam)</label><input id="set-sleep-target" type="number" value="8" class="input-field"></div>
+      </div>
+      <div><label class="form-label">⏰ Pengingat Minum Obat</label><input id="set-reminder-obat" type="time" value="07:00" class="input-field"></div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Notifikasi & Pengingat</div>
+    <div class="glass-card">
+      <div class="setting-row"><div class="sr-icon">💊</div><div class="sr-info"><div class="sr-label">Pengingat Minum Obat</div><div class="sr-desc">Notifikasi di jam yang kamu atur</div></div><label class="toggle"><input type="checkbox" id="set-notif-obat" checked><span class="ts"></span></label></div>
+      <div class="setting-row"><div class="sr-icon">🌸</div><div class="sr-info"><div class="sr-label">Prediksi Siklus</div><div class="sr-desc">2 hari sebelum siklus baru</div></div><label class="toggle"><input type="checkbox" id="set-notif-siklus" checked><span class="ts"></span></label></div>
+      <div class="setting-row"><div class="sr-icon">😴</div><div class="sr-info"><div class="sr-label">Pengingat Waktu Tidur</div><div class="sr-desc">30 mnt sebelum jam tidur target</div></div><label class="toggle"><input type="checkbox" id="set-notif-tidur" checked><span class="ts"></span></label></div>
+      <div class="setting-row"><div class="sr-icon">🏆</div><div class="sr-info"><div class="sr-label">Update Goals</div><div class="sr-desc">Notif saat ada tantangan baru</div></div><label class="toggle"><input type="checkbox" id="set-notif-goals"><span class="ts"></span></label></div>
+      <div class="setting-row"><div class="sr-icon">💧</div><div class="sr-info"><div class="sr-label">Pengingat Minum Air</div><div class="sr-desc">Setiap 2 jam sekali</div></div><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Privasi & Keamanan</div>
+    <div class="glass-card">
+      <div class="setting-row clickable" onclick="openChangePIN()"><div class="sr-icon">🔒</div><div class="sr-info"><div class="sr-label">Ganti PIN / Password</div><div class="sr-desc">Terakhir diubah 3 bulan lalu</div></div><span class="sr-arrow">›</span></div>
+      <div class="setting-row clickable" onclick="showToast('Data dibagikan ke dokter')"><div class="sr-icon">🔗</div><div class="sr-info"><div class="sr-label">Berbagi Data ke Dokter</div><div class="sr-desc">Dr. Siti Rahayu, Sp.PD</div></div><label class="toggle"><input type="checkbox" checked><span class="ts"></span></label></div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Tentang Aplikasi</div>
+    <div class="glass-card">
+      <div class="setting-row clickable" onclick="showToast('MediCare v3.0.0 — Terbaru!')"><div class="sr-icon">ℹ️</div><div class="sr-info"><div class="sr-label">Versi Aplikasi</div><div class="sr-desc">MediCare v3.0.0</div></div><span class="sr-arrow">›</span></div>
+      <div class="setting-row clickable" onclick="showToast('Membuka Syarat & Ketentuan')"><div class="sr-icon">📄</div><div class="sr-info"><div class="sr-label">Syarat & Ketentuan</div></div><span class="sr-arrow">›</span></div>
+      <div class="setting-row clickable" onclick="showToast('Buka kebijakan privasi')"><div class="sr-icon">🛡️</div><div class="sr-info"><div class="sr-label">Kebijakan Privasi</div></div><span class="sr-arrow">›</span></div>
+    </div>
+  </div>
+
+  <button class="btn-primary w-full mb-12" onclick="saveSettings()">💾 Simpan Pengaturan</button>
+
+  <div class="danger-zone mb-20">
+    <div class="dz-title">⚠️ Zona Berbahaya</div>
+    <div class="dz-desc">Tindakan ini tidak bisa dibatalkan.</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-soft amber sm" onclick="showToast('Data direset ke default')">🔄 Reset Data</button>
+      <button class="btn-soft red sm" onclick="confirmDeleteAccount()">🗑️ Hapus Akun</button>
+    </div>
+  </div>
+
+  <button class="btn-ghost w-full mb-20" onclick="showToast('Sampai jumpa! 👋')">🚪 Keluar dari Akun</button>
+</div>
+
+</div><!-- /main-area -->
+</div><!-- /app-shell -->
+
+<!-- ════════ BOTTOM NAV ════════ -->
+<nav class="bottom-nav">
+  <div class="bn-item active" data-page="dashboard"><span class="bn-icon">🏡</span><span>Home</span></div>
+  <div class="bn-item" data-page="obat"><span class="bn-icon">💊</span><span>Obat</span></div>
+  <div class="bn-item" data-page="siklus"><span class="bn-icon">🌸</span><span>Siklus</span></div>
+  <div class="bn-item" data-page="jurnal"><span class="bn-icon">📓</span><span>Jurnal</span></div>
+  <div class="bn-item" data-page="ai"><span class="bn-icon">🤖</span><span>MediAI</span></div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- ════════ MODALS ════════ -->
+
+<!-- Modal: Add Obat -->
+<div class="modal-overlay" id="modal-add-med">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">💊 Tambah Obat Baru</span><span class="modal-close" onclick="closeModal('modal-add-med')">✕</span></div>
+    <div class="form-group"><label class="form-label">Nama Obat</label><input type="text" id="new-med-name" class="input-field" placeholder="Contoh: Metformin 500mg"></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Kategori</label>
+        <select id="new-med-cat" class="input-field">
+          <option>🩺 Diabetes</option>
+          <option>❤️ Tekanan Darah</option>
+          <option>🌸 Kewanitaan</option>
+          <option>💪 Suplemen</option>
+          <option>🧴 Skincare/Topikal</option>
+          <option>💊 Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Dosis</label><input type="text" id="new-med-dose" class="input-field" placeholder="1 tablet"></div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Waktu</label>
+        <select id="new-med-time" class="input-field">
+          <option>🌅 Pagi</option>
+          <option>☀️ Siang</option>
+          <option>🌙 Malam</option>
+          <option>Sesuai kebutuhan</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Stok Awal</label><input type="number" id="new-med-stock" class="input-field" placeholder="30"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Catatan (opsional)</label><input type="text" id="new-med-note" class="input-field" placeholder="Sesudah makan, hindari antasida..."></div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn-ghost" style="flex:1" onclick="closeModal('modal-add-med')">Batal</button>
+      <button class="btn-primary" style="flex:1" onclick="saveNewMed()">Tambahkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Med Detail -->
+<div class="modal-overlay" id="modal-med-detail">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title" id="med-detail-title">Detail Obat</span><span class="modal-close" onclick="closeModal('modal-med-detail')">✕</span></div>
+    <div id="med-detail-body"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-ghost sm" style="flex:1" onclick="editCurrentMed()">✏️ Edit</button>
+      <button class="btn-ghost w-full" style="flex:2" onclick="closeModal('modal-med-detail')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Edit Obat -->
+<div class="modal-overlay" id="modal-edit-med">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">✏️ Edit Obat</span><span class="modal-close" onclick="closeModal('modal-edit-med')">✕</span></div>
+    <div class="form-group"><label class="form-label">Nama Obat</label><input type="text" id="edit-med-name" class="input-field"></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Dosis</label><input type="text" id="edit-med-dose" class="input-field"></div>
+      <div class="form-group"><label class="form-label">Stok</label><input type="number" id="edit-med-stock" class="input-field"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Catatan</label><input type="text" id="edit-med-note" class="input-field"></div>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button class="btn-soft red sm" onclick="deleteMed()">🗑️ Hapus</button>
+      <button class="btn-ghost sm" onclick="closeModal('modal-edit-med')">Batal</button>
+      <button class="btn-primary sm" style="flex:1" onclick="saveEditMed()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Upload Resep -->
+<div class="modal-overlay" id="modal-upload-resep">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">📎 Upload Resep</span><span class="modal-close" onclick="closeModal('modal-upload-resep')">✕</span></div>
+    <div class="upload-area" id="resep-upload-area" onclick="document.getElementById('resep-file-input').click()">
+      <div class="ua-icon">📋</div>
+      <div class="ua-text">Ketuk untuk pilih foto atau file</div>
+      <div class="ua-sub">JPG, PNG, atau PDF · Maks 10MB</div>
+      <input type="file" id="resep-file-input" accept="image/*,.pdf" style="display:none" onchange="handleResepUpload(event)">
+    </div>
+    <div id="resep-upload-preview" style="display:none"></div>
+    <div class="form-group mt-12"><label class="form-label">Nama Dokter</label><input type="text" id="resep-doc-name" class="input-field" placeholder="Dr. Siti Rahayu, Sp.PD"></div>
+    <div class="form-group"><label class="form-label">Tanggal Resep</label><input type="date" id="resep-date" class="input-field"></div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn-ghost" style="flex:1" onclick="closeModal('modal-upload-resep')">Batal</button>
+      <button class="btn-primary" style="flex:1" onclick="saveResepUpload()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Upload Lab -->
+<div class="modal-overlay" id="modal-upload-lab">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">🔬 Upload Hasil Lab</span><span class="modal-close" onclick="closeModal('modal-upload-lab')">✕</span></div>
+    <div class="upload-area" id="lab-upload-area" onclick="document.getElementById('lab-file-input').click()">
+      <div class="ua-icon">🔬</div>
+      <div class="ua-text">Ketuk untuk pilih foto hasil lab</div>
+      <div class="ua-sub">JPG, PNG, atau PDF · Maks 10MB</div>
+      <input type="file" id="lab-file-input" accept="image/*,.pdf" style="display:none" onchange="handleLabUpload(event)">
+    </div>
+    <div id="lab-upload-preview" style="display:none"></div>
+    <div class="form-group mt-12"><label class="form-label">Nama Lab / RS</label><input type="text" id="lab-place" class="input-field" placeholder="RS Dr. Cipto Mangunkusumo"></div>
+    <div class="form-group"><label class="form-label">Tanggal Pemeriksaan</label><input type="date" id="lab-date" class="input-field"></div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn-ghost" style="flex:1" onclick="closeModal('modal-upload-lab')">Batal</button>
+      <button class="btn-primary" style="flex:1" onclick="saveLabUpload()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add Jadwal -->
+<div class="modal-overlay" id="modal-add-jadwal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">📅 Tambah Jadwal</span><span class="modal-close" onclick="closeModal('modal-add-jadwal')">✕</span></div>
+    <div class="form-group"><label class="form-label">Judul</label><input id="jadwal-title" type="text" class="input-field" placeholder="Kontrol Dr. Rahayu / Tes Darah..."></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Tanggal</label><input id="jadwal-date" type="date" class="input-field"></div>
+      <div class="form-group"><label class="form-label">Jam</label><input id="jadwal-time" type="time" class="input-field" value="09:00"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Jenis</label>
+      <select id="jadwal-type" class="input-field">
+        <option value="kontrol">🏥 Kontrol Dokter</option>
+        <option value="lab">🔬 Lab / Tes</option>
+        <option value="konsultasi">💬 Konsultasi</option>
+        <option value="lainnya">📌 Lainnya</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Lokasi (opsional)</label><input id="jadwal-loc" type="text" class="input-field" placeholder="RS Dr. Cipto, Poli Dalam..."></div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn-ghost" style="flex:1" onclick="closeModal('modal-add-jadwal')">Batal</button>
+      <button class="btn-primary" style="flex:1" onclick="saveJadwal()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add Siklus -->
+<div class="modal-overlay" id="modal-add-cycle">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">🌸 Catat Siklus Baru</span><span class="modal-close" onclick="closeModal('modal-add-cycle')">✕</span></div>
+    <div class="form-group"><label class="form-label">Tanggal Pertama Menstruasi</label><input id="new-cycle-date" type="date" class="input-field"></div>
+    <div class="form-group"><label class="form-label">Durasi Haid (hari)</label><input id="new-cycle-duration" type="number" value="5" min="1" max="10" class="input-field"></div>
+    <div class="form-group"><label class="form-label">Catatan (opsional)</label><input id="new-cycle-note" type="text" class="input-field" placeholder="kram ringan, durasi lebih pendek..."></div>
+    <div style="margin-bottom:12px"><label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input type="checkbox" id="new-cycle-irreg" style="accent-color:var(--rose)"> Siklus ini tidak teratur</label></div>
+    <div class="tip-inline mb-12">💡 Siklus tidak teratur? Itu normal! Stres, berat badan, dan kondisi kesehatan bisa mempengaruhi.</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-ghost" style="flex:1" onclick="closeModal('modal-add-cycle')">Batal</button>
+      <button class="btn-primary" style="flex:1;background:var(--rose)" onclick="saveNewCycle()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add Goal -->
+<div class="modal-overlay" id="modal-add-goal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">🏆 Buat Tantangan Baru</span><span class="modal-close" onclick="closeModal('modal-add-goal')">✕</span></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Ikon</label><input id="new-goal-icon" type="text" value="⭐" class="input-field" maxlength="2"></div>
+      <div class="form-group"><label class="form-label">Kategori</label>
+        <select id="new-goal-cat" class="input-field"><option value="daily">Harian</option><option value="weekly">Mingguan</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Nama Tantangan</label><input id="new-goal-name" type="text" class="input-field" placeholder="Minum air putih 2L"></div>
+    <div class="form-group"><label class="form-label">Deskripsi</label><input id="new-goal-desc" type="text" class="input-field" placeholder="Detail tantanganmu..."></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Target</label><input id="new-goal-total" type="number" value="1" min="1" class="input-field"></div>
+      <div class="form-group"><label class="form-label">Reward (poin)</label><input id="new-goal-reward" type="number" value="30" class="input-field"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn-ghost" style="flex:1" onclick="closeModal('modal-add-goal')">Batal</button>
+      <button class="btn-primary" style="flex:1;background:var(--orange)" onclick="saveNewGoal()">Tambahkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Edit Goal -->
+<div class="modal-overlay" id="modal-edit-goal">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">✏️ Edit Tantangan</span><span class="modal-close" onclick="closeModal('modal-edit-goal')">✕</span></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Ikon</label><input id="edit-goal-icon" type="text" class="input-field" maxlength="2"></div>
+      <div class="form-group"><label class="form-label">Reward (poin)</label><input id="edit-goal-reward" type="number" class="input-field"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Nama</label><input id="edit-goal-name" type="text" class="input-field"></div>
+    <div class="form-group"><label class="form-label">Deskripsi</label><input id="edit-goal-desc" type="text" class="input-field"></div>
+    <div class="form-row-2">
+      <div class="form-group"><label class="form-label">Target</label><input id="edit-goal-total" type="number" class="input-field"></div>
+      <div class="form-group"><label class="form-label">Progress</label><input id="edit-goal-progress" type="number" class="input-field"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn-soft red sm" onclick="deleteGoal()">🗑️ Hapus</button>
+      <button class="btn-ghost sm" onclick="closeModal('modal-edit-goal')">Batal</button>
+      <button class="btn-primary sm" style="flex:1" onclick="saveEditGoal()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Portion Detail -->
+<div class="modal-overlay" id="modal-portion">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title" id="portion-modal-title">Detail Porsi</span><span class="modal-close" onclick="closeModal('modal-portion')">✕</span></div>
+    <div id="portion-modal-body"></div>
+    <button class="btn-ghost w-full mt-12" onclick="closeModal('modal-portion')">Tutup</button>
+  </div>
+</div>
+
+<!-- Modal: Change PIN -->
+<div class="modal-overlay" id="modal-change-pin">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title">🔒 Ganti PIN</span><span class="modal-close" onclick="closeModal('modal-change-pin')">✕</span></div>
+    <div class="form-group"><label class="form-label">PIN Lama</label><input type="password" id="old-pin" class="input-field" placeholder="••••" maxlength="6"></div>
+    <div class="form-group"><label class="form-label">PIN Baru</label><input type="password" id="new-pin" class="input-field" placeholder="••••" maxlength="6"></div>
+    <div class="form-group"><label class="form-label">Konfirmasi PIN Baru</label><input type="password" id="confirm-pin" class="input-field" placeholder="••••" maxlength="6"></div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn-ghost" style="flex:1" onclick="closeModal('modal-change-pin')">Batal</button>
+      <button class="btn-primary" style="flex:1" onclick="saveNewPIN()">💾 Ganti PIN</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Resep Detail -->
+<div class="modal-overlay" id="modal-resep-detail">
+  <div class="modal-box">
+    <div class="modal-header"><span class="modal-title" id="resep-detail-title">Detail Resep</span><span class="modal-close" onclick="closeModal('modal-resep-detail')">✕</span></div>
+    <div id="resep-detail-body"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-ghost" style="flex:1" onclick="closeModal('modal-resep-detail')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
